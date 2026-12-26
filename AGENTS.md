@@ -15,6 +15,8 @@ internal/telegram/         Telegram Bot API client (sendMessage only)
 internal/notify/           Send flow: record, flush pending, call API, update status
 internal/version/          Build metadata (version, commit, date)
 skills/telegram-notify/    Installable skill
+opencode-plugin/           OpenCode V2 server plugin (tools telegram_notify, telegram_notify_accounts)
+package.json               Exports opencode-plugin/index.ts so `opencode plugin add github:Martins6/telegram-notify` works
 scripts/                   Release and install helpers
 .github/workflows/         CI and release automation
 ```

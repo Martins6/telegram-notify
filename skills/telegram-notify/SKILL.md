@@ -12,6 +12,11 @@ bot server. Schedule it with cron, launchd, systemd timers, or CI.
 Every send is recorded in a local sqlite database, so delivery can be verified
 with `log` and failed sends can be re-sent with `retry`.
 
+In OpenCode V2 the plugin shipped in this repository exposes the same thing as
+the tools `telegram_notify` and `telegram_notify_accounts` (install with
+`opencode plugin add github:Martins6/telegram-notify`). When those tools exist,
+prefer them; otherwise use the CLI below.
+
 ## Check the CLI
 
 ```bash

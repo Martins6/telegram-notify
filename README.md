@@ -162,6 +162,44 @@ index on `status`. Timestamps are UTC RFC3339.
 - **Leaked token:** if a token ever landed in shell history or a log, run
   `/revoke` in @BotFather and issue a new one.
 
+## OpenCode plugin
+
+The repository also ships an OpenCode V2 server plugin — `opencode-plugin/index.ts`,
+exported through the root `package.json`. It registers two tools that shell out
+to the CLI:
+
+| Tool | What it does |
+| --- | --- |
+| `telegram_notify` | Send `message` (optional `account`) through `telegram-notify` |
+| `telegram_notify_accounts` | List configured accounts |
+
+Install it straight from GitHub (needs OpenCode V2 and `telegram-notify` on `PATH`):
+
+```bash
+opencode plugin add github:Martins6/telegram-notify
+opencode plugin list   # shows telegram-notify
+```
+
+The bare `github:` spec stays on the commit it installed. To follow `main`, add
+the branch: `opencode plugin add 'github:Martins6/telegram-notify#main'`.
+Remove it with `opencode plugin remove github:Martins6/telegram-notify` and
+update package plugins with `opencode plugin update`.
+
+Point at a non-PATH binary with the `binary` option in `opencode.json(c)`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    { "package": "github:Martins6/telegram-notify", "options": { "binary": "/opt/homebrew/bin/telegram-notify" } }
+  ],
+}
+```
+
+Each tool call runs `telegram-notify [account] <message>` with a 20 second
+timeout, and returns the CLI output (the `sent id=… message_id=…` line, or the
+error text) as the tool result.
+
 ## Development
 
 ```bash
