@@ -152,7 +152,7 @@ func (s *Service) attempt(ctx context.Context, row store.Notification) (store.No
 
 	acc, err := s.Cfg.Resolve(row.Account)
 	if err != nil {
-		return s.fail(updated, fmt.Errorf("unknown account: %w", err))
+		return s.fail(updated, err)
 	}
 
 	messageID, sendErr := s.Sender.Send(ctx, acc.Token, acc.ChatID, row.Message)
