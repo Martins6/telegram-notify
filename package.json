@@ -1,0 +1,15 @@
+{
+  "name": "opencode-telegram-notify",
+  "version": "0.1.0",
+  "description": "OpenCode plugin: send Telegram notifications through the telegram-notify CLI",
+  "type": "module",
+  "exports": {
+    ".": "./opencode-plugin/index.ts"
+  },
+  "files": [
+    "opencode-plugin"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}
