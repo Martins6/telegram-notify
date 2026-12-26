@@ -1,0 +1,9 @@
+/bin/
+/dist/
+/package/
+/telegram-notify
+*.test
+*.out
+coverage.*
+.DS_Store
+skills-lock.json
